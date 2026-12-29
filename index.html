@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Squishy Dumplings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-wood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#A66E35"/><stop offset="0.16" stop-color="#DDAA66"/><stop offset="0.4" stop-color="#F6D7A0"/><stop offset="0.72" stop-color="#D59E58"/><stop offset="1" stop-color="#8F5A28"/></linearGradient>
+      <linearGradient id="g-band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7F4C1E"/><stop offset="0.38" stop-color="#C78A48"/><stop offset="1" stop-color="#6E3F17"/></linearGradient>
+      <radialGradient id="g-inside" cx="0.5" cy="0.7" r="0.7"><stop offset="0" stop-color="#C08A4E"/><stop offset="1" stop-color="#6B411D"/></radialGradient>
+      <pattern id="p-weave" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#E6BC7C"/><rect width="13" height="13" fill="#D3A05A"/><rect x="13" y="13" width="13" height="13" fill="#D3A05A"/><path d="M0 0H26M0 13H26M0 0V26M13 0V26" stroke="#A9743A" stroke-width="1.4"/></pattern>
+      <radialGradient id="g-dome" cx="0.38" cy="0.25" r="0.85"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5A3110" stop-opacity="0.45"/></radialGradient>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500ZM15.500 9a4 4 0 0 1 0 6m2.500-8.500a7.500 7.500 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500V5.500L7.500 9.500ZM16 9.500l5 5m0-5-5 5"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16 4.500l3.500 3.500L8.500 19Z"/></symbol>
+      <symbol id="i-point" viewBox="0 0 24 24"><path d="M12 3.200c1.700 0 2.200 1.900 3.600 2.900 2.900 1.500 5.400 4.400 5.400 8 0 4.200-4 6.400-9 6.400s-9-2.200-9-6.400c0-3.600 2.500-6.500 5.400-8 1.400-1 1.900-2.900 3.600-2.900Z" fill="#F3AE62" stroke="#B56A28" stroke-width="1.500"/><path d="M12 5v4M9 7.200 8 10.500m7-3.300 1 3.300" fill="none" stroke="#B56A28" stroke-width="1.400" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <!-- Squish. -->
+    <section id="play" class="screen" hidden>
+      <header class="bar">
+        <span class="points" data-points></span>
+        <button class="named" id="rename"><span><span id="dName"></span><small id="dKind"></small></span><svg class="icon" aria-hidden="true"><use href="#i-pen"/></svg></button>
+        <button class="plain square" id="sound"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <div class="stage" id="stage" tabindex="0" role="button" aria-label="Squish the dumpling. Hold the space bar to squish.">
+        <div class="mat" id="mat" aria-hidden="true"></div>
+        <canvas id="view" aria-hidden="true"></canvas>
+        <canvas id="fx" aria-hidden="true"></canvas>
+        <div class="wish" id="wish" hidden><span id="wishText" aria-live="polite"></span><b id="wishPoints"></b><i id="wishBar"></i></div>
+        <div id="flies" aria-hidden="true"></div>
+      </div>
+      <nav class="ways">
+        <button class="way" id="goShelf"><canvas class="way-art" id="artShelf" width="120" height="120" aria-hidden="true"></canvas><span><b>My dumplings</b><small id="subShelf"></small></span></button>
+        <button class="way" id="goSteam"><svg class="way-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 62C18 38 102 38 102 62Z" fill="url(#p-weave)"/><path d="M18 62C18 38 102 38 102 62Z" fill="url(#g-dome)"/><rect x="54" y="35" width="12" height="9" rx="4" fill="url(#g-band)"/><rect x="14" y="61" width="92" height="40" rx="7" fill="url(#g-wood)"/><rect x="14" y="65" width="92" height="7" fill="url(#g-band)"/><rect x="14" y="88" width="92" height="7" fill="url(#g-band)"/><path d="M44 28c-6-6 6-9 0-16m32 16c-6-6 6-9 0-16" stroke="currentColor" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span><b>New dumpling</b><small id="subSteam"></small><span class="save" id="saveBar"><i></i></span></span></button>
+        <button class="way" id="goSong"><svg class="way-art" viewBox="0 0 120 120" aria-hidden="true"><g stroke-width="2.500"><path d="M12 92c0-20 10-26 19-26s19 6 19 26c0 10-38 10-38 0Z" fill="#F4697F" stroke="#B72F4B"/><path d="M41 58c0-20 10-26 19-26s19 6 19 26c0 10-38 10-38 0Z" fill="#FFCB47" stroke="#C98612"/><path d="M70 92c0-20 10-26 19-26s19 6 19 26c0 10-38 10-38 0Z" fill="#43B4E4" stroke="#1669A6"/></g><g fill="#3B2320"><circle cx="25" cy="85" r="2.600"/><circle cx="37" cy="85" r="2.600"/><circle cx="54" cy="51" r="2.600"/><circle cx="66" cy="51" r="2.600"/><circle cx="83" cy="85" r="2.600"/><circle cx="95" cy="85" r="2.600"/></g><path d="M92 46V22l14-4v22" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="87" cy="46" r="6" fill="currentColor"/><circle cx="101" cy="41" r="6" fill="currentColor"/></svg><span><b>Squish Song</b><small id="subSong"></small></span></button>
+      </nav>
+    </section>
+
+    <!-- My dumplings. -->
+    <section id="shelf" class="screen" hidden>
+      <header class="bar"><button class="plain" data-play><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</button><h2 tabindex="-1">My dumplings</h2><span class="points" data-points></span></header>
+      <div class="tabs" role="group" aria-label="What to show">
+        <button class="plain" data-tab="new">Newest</button><button class="plain" data-tab="rare">Rarest</button><button class="plain" data-tab="book">Trait book</button>
+      </div>
+      <div class="sets" id="sets"></div>
+    </section>
+
+    <!-- The mystery steamer. -->
+    <section id="steam" class="screen" hidden>
+      <header class="bar"><button class="plain" data-play id="steamBack"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</button><h2 tabindex="-1">Mystery steamer</h2><span class="points" data-points></span></header>
+      <div class="steam-room">
+        <p class="say" id="steamSay" aria-live="polite"></p>
+        <button class="steamer" id="steamer" aria-label="Open the steamer">
+          <svg viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="376" rx="176" ry="20" fill="#3A2010" opacity=".16"/><ellipse cx="200" cy="232" rx="160" ry="46" fill="url(#g-wood)"/><ellipse cx="200" cy="234" rx="146" ry="38" fill="url(#g-inside)"/></svg>
+          <canvas id="newOne" width="560" height="560" aria-hidden="true"></canvas>
+          <svg viewBox="0 0 400 400" aria-hidden="true"><path d="M40 232C40 294 360 294 360 232L352 334C352 390 48 390 48 334Z" fill="url(#g-wood)"/><path d="M40 238C40 300 360 300 360 238L359 258C359 320 41 320 41 258Z" fill="url(#g-band)"/><path d="M47 318C47 376 353 376 353 318L352 336C352 394 48 394 48 336Z" fill="url(#g-band)"/><path d="M96 306v52m52-40v53m52-50v52m52-55v53m52-65v52" stroke="#8F5A28" stroke-opacity=".28" stroke-width="3"/></svg>
+          <svg class="lid" viewBox="0 0 400 400" aria-hidden="true"><path d="M34 226C34 92 366 92 366 226 366 290 34 290 34 226Z" fill="url(#p-weave)"/><path d="M34 226C34 92 366 92 366 226 366 290 34 290 34 226Z" fill="url(#g-dome)"/><path d="M32 216C32 280 368 280 368 216L368 238C368 304 32 304 32 238Z" fill="url(#g-wood)"/><path d="M32 232C32 298 368 298 368 232" fill="none" stroke="#7F4C1E" stroke-opacity=".5" stroke-width="3"/><path d="M168 128c0-38 64-38 64 0" fill="none" stroke="url(#g-band)" stroke-width="15" stroke-linecap="round"/></svg>
+          <span class="puffs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="chips" id="chips"></div>
+        <div class="steam-end"><button class="go" id="steamGo" hidden>Squish it!</button></div>
+      </div>
+    </section>
+
+    <!-- Squish Song. -->
+    <section id="song" class="screen" hidden>
+      <header class="bar"><button class="plain" data-play><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</button><h2 tabindex="-1">Squish Song</h2><span class="points" data-points></span></header>
+      <div class="song-room">
+        <p class="say" id="songSay" aria-live="polite"></p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <div class="pads" id="pads"></div>
+        <button class="go" id="songGo">Start</button>
+      </div>
+    </section>
+
+    <!-- Not a <form>: the sandbox Kinwall runs activities in never submits one. -->
+    <div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askLabel" hidden>
+      <div class="ask-card"><label for="nameBox" id="askLabel">What's this dumpling called?</label><input id="nameBox" type="text" maxlength="24" autocomplete="off"><div><button type="button" class="plain" id="askNo">Cancel</button><button type="button" class="go" id="askYes">Save</button></div></div>
+    </div>
+    <p class="note" id="note" role="status" hidden></p>
+  </main>
+  <!-- Classic scripts, not type="module" (plugins can't use modules). kinwall.js first. -->
+  <script src="kinwall.js"></script>
+  <script src="traits.js"></script>
+  <script src="dumplings.js"></script>
+  <script src="effects.js"></script>
+  <script src="squish.js"></script>
+  <script src="sound.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

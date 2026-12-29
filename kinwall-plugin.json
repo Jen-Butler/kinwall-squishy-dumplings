@@ -1,0 +1,12 @@
+{
+  "id": "squishy-dumplings",
+  "name": "Squishy Dumplings",
+  "version": "1.0.0",
+  "description": "Squish, stretch and squeeze soft dumplings and grant their wishes to earn points. Every mystery steamer makes a one-of-a-kind dumpling: random color, eyes, hat, floating effect and rarity. Squish Song: hear a tune and squish it back, one note longer each time.",
+  "entry": "index.html",
+  "emoji": "🥟",
+  "color": "#E8925F",
+  "categories": ["Games", "Calm", "Memory"],
+  "ages": { "min": 4 },
+  "author": "Jen Butler"
+}
